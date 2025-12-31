@@ -222,15 +222,21 @@ input:focus{
       <input type="number" id="ssd" placeholder="512" required>
     </div>
 
-    <div class="form-group">
-      <label>Prosesor (1–5)</label>
-      <input type="number" id="prosesor" min="1" max="5" value="3" required>
-    </div>
+   <div class="form-group">
+    <label>Prosesor (Skala 1–5)</label>
+    <input type="number" id="prosesor" min="1" max="5" value="3" required>
+    <p style="font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 5px;">
+        ℹ️ 1: Ringan/Office, 3: Desain/Multitasking, 5: Gaming Berat/Render
+    </p>
+</div>
 
-    <div class="form-group">
-      <label>GPU (1–5)</label>
-      <input type="number" id="gpu" min="1" max="5" value="3" required>
-    </div>
+<div class="form-group">
+    <label>GPU (Skala 1–5)</label>
+    <input type="number" id="gpu" min="1" max="5" value="3" required>
+    <p style="font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 5px;">
+        ℹ️ 1: Standar, 3: Desain Grafis, 5: Gaming High-End
+    </p>
+</div>
 
     <div class="form-group">
       <label>Berat (kg)</label>
