@@ -1,100 +1,258 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laptop Matrix - SPK SAW</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SPK Laptop | Rekomendasi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+/* ================= BACKGROUND ================= */
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#3b82f6,#0ea5e9);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+  color:white;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ================= HEADER ================= */
+header{
+  padding:1.5rem 2rem;
+  text-align:center;
+  font-size:1.6rem;
+  font-weight:700;
+  letter-spacing:1px;
+  text-shadow:0 0 20px rgba(56,189,248,.9);
+}
+
+/* ================= LAYOUT ================= */
+.container{
+  max-width:1200px;
+  margin:2rem auto;
+  padding:0 1rem;
+  display:grid;
+  grid-template-columns:420px 1fr;
+  gap:2rem;
+}
+
+/* ================= GLASS CARD ================= */
+.card{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  border-radius:20px;
+  padding:2rem;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 0 40px rgba(0,0,0,.4);
+  animation:fadeIn .9s ease;
+}
+
+.card h3{
+  text-align:center;
+  margin-bottom:1.4rem;
+  font-size:1.4rem;
+  text-shadow:0 0 12px rgba(56,189,248,.9);
+}
+
+/* ================= FORM ================= */
+.form-group{
+  margin-bottom:1.1rem;
+}
+
+label{
+  font-size:.9rem;
+  font-weight:600;
+  opacity:.9;
+}
+
+input{
+  width:100%;
+  padding:.75rem;
+  border-radius:12px;
+  border:none;
+  outline:none;
+  margin-top:.3rem;
+  background:rgba(255,255,255,.18);
+  color:white;
+  transition:.3s;
+}
+
+input::placeholder{
+  color:rgba(255,255,255,.6);
+}
+
+input:focus{
+  background:rgba(255,255,255,.25);
+  box-shadow:0 0 12px #38bdf8;
+}
+
+/* ================= BUTTON ================= */
+.btn-submit{
+  width:100%;
+  margin-top:.7rem;
+  padding:.9rem;
+  border:none;
+  border-radius:30px;
+  background:#3b82f6;
+  color:white;
+  font-size:1.05rem;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 0 18px rgba(59,130,246,.8);
+  transition:.3s;
+}
+
+.btn-submit:hover{
+  transform:scale(1.05);
+  background:#60a5fa;
+}
+
+/* ================= LOADING ================= */
+#loading-screen{
+  display:none;
+  text-align:center;
+  margin-top:1.5rem;
+}
+
+.loader{
+  margin:.7rem auto;
+  width:40px;
+  height:40px;
+  border:4px solid rgba(255,255,255,.25);
+  border-top-color:#38bdf8;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+/* ================= RESULT ================= */
+.result-box{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  border-radius:20px;
+  padding:2rem;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 0 40px rgba(0,0,0,.4);
+}
+
+.result-box h2{
+  font-size:1.4rem;
+  margin-bottom:1rem;
+  text-shadow:0 0 12px rgba(56,189,248,.9);
+}
+
+.rank-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,.15);
+  padding:.9rem 1.1rem;
+  border-radius:14px;
+  margin-bottom:.7rem;
+  transition:.3s;
+}
+
+.rank-item:hover{
+  background:rgba(56,189,248,.35);
+}
+
+.rank{
+  font-weight:700;
+}
+
+.score{
+  font-weight:600;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+  .container{
+    grid-template-columns:1fr;
+  }
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
 </head>
+
 <body>
-    <div class="container">
-        <header>
-            <i class="fas fa-laptop-code header-icon"></i>
-            <h1>SPK Pemilihan Laptop</h1>
-            <p>Temukan laptop ideal untuk kebutuhan Informatika Anda dengan metode SAW.</p>
-        </header>
 
-        <main>
-            <section class="input-section">
-                <h2><i class="fas fa-sliders-h"></i> Tentukan Prioritas Anda</h2>
-                <p>Geser slider untuk menentukan bobot (1-5) pada setiap kriteria.</p>
-                
-                <form id="form-bobot">
-                    
-                    <div class="form-group">
-                        <label for="bobot_harga">
-                            <div><i class="fas fa-money-bill-wave"></i> Harga (Cost)</div>
-                            <span class="slider-value" id="val_harga">3</span>
-                        </label>
-                        <input type="range" id="bobot_harga" class="slider" value="3" min="1" max="5" step="1">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="bobot_ram">
-                            <div><i class="fas fa-memory"></i> RAM (Benefit)</div>
-                            <span class="slider-value" id="val_ram">4</span>
-                        </label>
-                        <input type="range" id="bobot_ram" class="slider" value="4" min="1" max="5" step="1">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="bobot_cpu">
-                            <div><i class="fas fa-microchip"></i> Skor CPU (Benefit)</div>
-                            <span class="slider-value" id="val_cpu">5</span>
-                        </label>
-                        <input type="range" id="bobot_cpu" class="slider" value="5" min="1" max="5" step="1">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="bobot_gpu">
-                            <div><i class="fas fa-gamepad"></i> Skor GPU (Benefit)</div>
-                            <span class="slider-value" id="val_gpu">3</span>
-                        </label>
-                        <input type="range" id="bobot_gpu" class="slider" value="3" min="1" max="5" step="1">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="bobot_ssd">
-                            <div><i class="fas fa-hdd"></i> Kapasitas SSD (Benefit)</div>
-                            <span class="slider-value" id="val_ssd">2</span>
-                        </label>
-                        <input type="range" id="bobot_ssd" class="slider" value="2" min="1" max="5" step="1">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="bobot_berat">
-                            <div><i class="fas fa-weight-hanging"></i> Berat Laptop (Cost)</div>
-                            <span class="slider-value" id="val_berat">2</span>
-                        </label>
-                        <input type="range" id="bobot_berat" class="slider" value="2" min="1" max="5" step="1">
-                    </div>
-                    
-                    <button type="submit" id="tombol-hitung">
-                        <i class="fas fa-calculator"></i> Hitung Rekomendasi
-                    </button>
-                </form>
-            </section>
+<header>
+  ⚙️ SPK Pemilihan Laptop – Metode SAW
+</header>
 
-            <section class="hasil-section">
-                <h2><i class="fas fa-trophy"></i> Hasil Peringkat</h2>
-                
-                <div id="loading" class="spinner-container hidden">
-                    <div class="spinner"></div>
-                    <p>Menganalisis Pilihan...</p>
-                </div>
-                
-                <div id="hasil-ranking">
-                    <div id="hasil-placeholder" class="placeholder-content">
-                        <i class="fas fa-magic"></i>
-                        <h3>Menunggu Preferensi Anda</h3>
-                        <p>Atur slider di samping untuk menemukan laptop ideal Anda.</p>
-                    </div>
-                </div>
-            </section>
-        </main>
+<div class="container">
+
+  <!-- FORM -->
+  <form id="form-kriteria" class="card">
+    <h3>Masukkan Kriteria Laptop</h3>
+
+    <div class="form-group">
+      <label>Harga (Rp)</label>
+      <input type="number" id="harga" placeholder="15000000" required>
     </div>
 
-    <script src="script.js"></script>
+    <div class="form-group">
+      <label>RAM (GB)</label>
+      <input type="number" id="ram" placeholder="16" required>
+    </div>
+
+    <div class="form-group">
+      <label>SSD (GB)</label>
+      <input type="number" id="ssd" placeholder="512" required>
+    </div>
+
+    <div class="form-group">
+      <label>Prosesor (1–5)</label>
+      <input type="number" id="prosesor" min="1" max="5" value="3" required>
+    </div>
+
+    <div class="form-group">
+      <label>GPU (1–5)</label>
+      <input type="number" id="gpu" min="1" max="5" value="3" required>
+    </div>
+
+    <div class="form-group">
+      <label>Berat (kg)</label>
+      <input type="number" step="0.1" id="berat" placeholder="1.5" required>
+    </div>
+
+    <button class="btn-submit">🔍 Lihat Rekomendasi</button>
+
+    <div id="loading-screen">
+      ⏳ Memproses...
+      <div class="loader"></div>
+    </div>
+  </form>
+
+  <!-- RESULT -->
+  <div id="hasil-ranking" class="result-box">
+    <h2>Hasil Rekomendasi</h2>
+    <p style="opacity:.7">Silakan isi kriteria untuk melihat hasil.</p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

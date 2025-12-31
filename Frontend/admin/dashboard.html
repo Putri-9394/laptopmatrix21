@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | SPK Laptop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --accent: #0ea5e9;
+            --danger: #ef4444;
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #1d4ed8, #0ea5e9);
+            background-size: 400% 400%;
+            animation: bgMove 12s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            padding-bottom: 50px;
+        }
+
+        @keyframes bgMove {
+            0% { background-position: 0% 50% }
+            50% { background-position: 100% 50% }
+            100% { background-position: 0% 50% }
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; }
+        .logo span { color: var(--accent); }
+
+        .btn-logout {
+            background: var(--danger);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-logout:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4); }
+
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+
+        /* Welcome Section */
+        .welcome-box { margin-bottom: 2rem; }
+        .welcome-box h2 { font-size: 2rem; }
+        .welcome-box p { opacity: 0.8; }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px; height: 50px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Table Card */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-add {
+            background: #22c55e;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-add:hover { background: #16a34a; transform: scale(1.05); }
+
+        /* Modern Table */
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th {
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--glass-border);
+        }
+        td { padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; }
+        tr:hover { background: rgba(255,255,255,0.03); }
+
+        .btn-action {
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 0 2px;
+        }
+        .btn-delete { background: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .btn-delete:hover { background: #ef4444; color: white; }
+
+        @media (max-width: 768px) {
+            .card { padding: 1rem; }
+            th, td { padding: 0.5rem; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">💻 SPK<span>LAPTOP</span></div>
+        <a href="#" class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-box">
+            <h2 id="welcome-text">Halo, Admin!</h2>
+            <p>Kelola data laptop untuk perhitungan metode SAW kamu di sini.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-laptop"></i></div>
+                <div>
+                    <h4 id="total-laptop">0</h4>
+                    <p style="font-size: 0.8rem; opacity: 0.7;">Total Laptop</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #a855f7;"><i class="fas fa-user-shield"></i></div>
+                <div>
+                    <h4 id="admin-name">Admin</h4>
+                    <p style="font-size: 0.8rem; opacity: 0.7;">Role: <span id="admin-role">Super</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-list"></i> Daftar Data Laptop</h3>
+                <button class="btn-add" onclick="alert('Fitur Tambah Laptop Belum Dibuat')">
+                    <i class="fas fa-plus"></i> Tambah Laptop
+                </button>
+            </div>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Laptop</th>
+                            <th>Harga</th>
+                            <th>RAM</th>
+                            <th>Prosesor</th>
+                            <th>GPU</th>
+                            <th>SSD</th>
+                            <th>Berat</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-laptop">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cek Login
+        const adminData = JSON.parse(localStorage.getItem("adminData"));
+        if (localStorage.getItem("isAdminLoggedIn") !== "true" || !adminData) {
+            window.location.href = "login.html";
+        } else {
+            document.getElementById("welcome-text").innerText = `Selamat Datang, ${adminData.nama_lengkap}!`;
+            document.getElementById("admin-name").innerText = adminData.nama_lengkap;
+            document.getElementById("admin-role").innerText = adminData.role;
+        }
+
+        async function loadData() {
+            try {
+                const res = await fetch("http://localhost:5000/api/laptops");
+                const data = await res.json();
+                const tbody = document.getElementById("data-laptop");
+                document.getElementById("total-laptop").innerText = data.length;
+                
+                tbody.innerHTML = "";
+                data.forEach(l => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td style="font-weight:600">${l.nama_laptop}</td>
+                            <td>Rp ${parseInt(l.harga).toLocaleString()}</td>
+                            <td><span style="background:rgba(59,130,246,0.2); padding:4px 8px; border-radius:5px">${l.ram} GB</span></td>
+                            <td>${l.skor_prosesor}</td>
+                            <td>${l.skor_gpu}</td>
+                            <td>${l.ssd} GB</td>
+                            <td>${l.berat} kg</td>
+                            <td>
+                                <button class="btn-action btn-delete" onclick="hapus(${l.id_laptop})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        </tr>`;
+                });
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        async function hapus(id) {
+            if(confirm("Yakin ingin menghapus data ini?")) {
+                await fetch(`http://localhost:5000/api/laptops/${id}`, { method: "DELETE" });
+                loadData();
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+
+        loadData();
+    </script>
+</body>
+</html>

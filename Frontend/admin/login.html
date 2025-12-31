@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login | SPK Laptop</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#3b82f6,#0ea5e9);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+  font-family:Poppins;
+  color:white;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+.card{
+  width:360px;
+  padding:2.5rem;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(16px);
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 0 40px rgba(0,0,0,.5);
+}
+h2{text-align:center;margin-bottom:1.5rem;}
+input{
+  width:100%;
+  padding:.75rem;
+  margin-bottom:1rem;
+  border:none;
+  border-radius:12px;
+  background:rgba(255,255,255,.18);
+  color:white;
+}
+button{
+  width:100%;
+  padding:.8rem;
+  border:none;
+  border-radius:30px;
+  background:#3b82f6;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+}
+button:hover{background:#60a5fa;}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>🔐 Admin Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+
+  // LOGIN SEDERHANA (bisa kamu upgrade pakai DB)
+  if(u==="admin" && p==="admin123"){
+    localStorage.setItem("admin","true");
+    window.location.href="dashboard.html";
+  }else{
+    alert("Username / Password salah!");
+  }
+}
+</script> 
+<script src="admin.js"></script>
+
+</body>
+</html>
